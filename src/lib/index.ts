@@ -1,5 +1,10 @@
-// Export all components
+// Export composable components
 export { default as AircraftPFD } from '../AircraftPFD';
+export type { AircraftPFDProps } from '../AircraftPFD';
+export { default as FlightDisplay } from '../components/FlightDisplay';
+export type { FlightDisplayProps } from '../components/FlightDisplay';
+export { default as FlightDataBar } from '../components/FlightDataBar';
+export type { FlightDataBarProps } from '../components/FlightDataBar';
 export { default as AttitudeIndicator } from '../components/AttitudeIndicator/AttitudeIndicator';
 export { default as AirspeedIndicator } from '../components/AirspeedIndicator/AirspeedIndicator';
 export { default as AltitudeIndicator } from '../components/AltitudeIndicator/AltitudeIndicator';
@@ -12,24 +17,22 @@ export { default as ARINC429DataBus } from '../components/ARINC429DataBus/ARINC4
 export * from '../types';
 
 // Export utilities
-export { 
-  useA429ValuesSimulator, 
+export {
+  useA429ValuesSimulator,
   useA429RawDataSimulator,
   convertToA429RawData,
   convertFromA429RawData,
-  defaultFlightData 
+  defaultFlightData,
 } from '../utils/a429ValuesSimulator';
 
-// Export standalone converter utilities (avoiding conflicts with types)
 export type { FlightParameters } from '../utils/a429Converter';
-export { 
+export {
   convertToA429RawData as convertFlightParamsToA429,
   convertFromA429RawData as convertA429ToFlightParams,
   rawDataToWords,
   wordsToRawData,
   validateA429Word,
-  getLabelName
+  getLabelName,
 } from '../utils/a429Converter';
 
-// Export styles
 import '../style.css';
