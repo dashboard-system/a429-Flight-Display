@@ -8,6 +8,7 @@ export interface AircraftPFDProps {
   showTimestamp?: boolean;
   showDataBar?: boolean;
   compact?: boolean;
+  background?: 'black' | 'horizon';
   className?: string;
 }
 
@@ -17,6 +18,7 @@ const AircraftPFD = ({
   showTimestamp = true,
   showDataBar = true,
   compact = false,
+  background = 'black',
   className = '',
 }: AircraftPFDProps) => {
   const wrapperClass = compact
@@ -39,6 +41,7 @@ const AircraftPFD = ({
         <FlightDisplay
           flightData={flightData}
           showDataBar={showDataBar}
+          background={background}
           className={showDataBus ? 'mb-6' : ''}
         />
 
